@@ -1,0 +1,42 @@
+"""Clasifica el compromiso de sesiones de clientes.
+
+Cada fila de la matriz tiene el formato:
+[ID del cliente, duracion en segundos, numero de clics]
+"""
+
+
+def clasificar_compromiso(duracion, clics):
+    """Devuelve Alto, Bajo o Medio segun las reglas del problema."""
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    if duracion < 60 or clics < 3:
+        return "Bajo"
+    return "Medio"
+
+
+def mostrar_informe(sesiones):
+    """Imprime el ID de cada cliente y su nivel de compromiso."""
+    print("INFORME DE COMPROMISO DE SESIONES")
+    print("-" * 42)
+    print(f"{'ID del cliente':<18}Clasificacion")
+    print("-" * 42)
+
+    for sesion in sesiones:
+        id_cliente, duracion, clics = sesion
+        nivel = clasificar_compromiso(duracion, clics)
+        print(f"{id_cliente:<18}{nivel}")
+
+def main():
+    
+    sesiones = [
+        ["CLI-001", 240, 12],
+        ["CLI-002", 45, 5],
+        ["CLI-003", 120, 6],
+        ["CLI-004", 200, 7],
+        ["CLI-005", 80, 2],
+    ]
+    mostrar_informe(sesiones)
+
+
+if __name__ == "__main__":
+    main()
